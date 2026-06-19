@@ -75,12 +75,22 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .rank-badge .crown-big{font-size:2rem;line-height:1;animation:bounce 1.6s ease-in-out infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .rank-no{
-  font-size:3rem;font-weight:900;line-height:1.1;
+  font-weight:900;line-height:1;position:relative;
+  display:inline-flex;align-items:baseline;justify-content:center;gap:2px;
+}
+.rank-no .rk-side{
+  font-size:2rem;
   background:linear-gradient(180deg,#FF9A3D,#FF5A6E);
   -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:none;position:relative;
 }
-.rank-no small{font-size:1.3rem;font-weight:900}
+.rank-no .rk-one{
+  font-size:4.6rem;line-height:.9;margin:0 2px;
+  font-weight:900;
+  background:linear-gradient(160deg,#FFE65A 0%,#FFB73D 38%,#FF7A3D 70%,#FF5A6E 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 rgba(255,154,61,.35)) drop-shadow(0 0 14px rgba(255,200,60,.55));
+  position:relative;
+}
 .my-sign{position:relative;font-size:1.5rem;font-weight:900;margin:2px 0 4px}
 .my-sign .sym{font-size:1.7rem;margin-right:4px}
 .cheer{position:relative;font-size:.85rem;font-weight:700;color:#FF7A30;letter-spacing:.08em;margin-bottom:14px}
@@ -156,10 +166,6 @@ footer{text-align:center;margin-top:22px;font-size:.72rem;color:var(--ink-soft)}
 .fortune.f-money{border-left-color:#E6B800}
 .fortune.f-love{border-left-color:#FF6F91}
 .fortune.f-work{border-left-color:#4FA8E0}
-.cheer-line{
-  position:relative;text-align:center;font-weight:900;font-size:1rem;color:#FF7A30;
-  background:#FFFBEF;border-radius:14px;padding:12px 14px;margin-bottom:16px;
-}
 
 /* ===== 発表演出 ===== */
 .teaser{
@@ -208,12 +214,11 @@ footer{text-align:center;margin-top:22px;font-size:.72rem;color:var(--ink-soft)}
       <div class="rays"></div>
       <div class="rank-badge">
         <span class="crown-big">👑</span>
-        <span class="rank-no">第1<small>位</small></span>
+        <span class="rank-no"><span class="rk-side">第</span><span class="rk-one">1</span><span class="rk-side">位</span></span>
       </div>
       <p class="my-sign"><span class="sym" id="my-sym"></span><span id="my-name"></span></p>
       <p class="cheer">✨ きょうもあなたが、いちばん ✨</p>
       <div class="fortune-list" id="fortune-list"></div>
-      <p class="cheer-line" id="cheer-line"></p>
       <div class="lucky-grid">
         <div class="lucky"><span class="icon">🎨</span>
           <div><span class="label">ラッキーカラー</span>
@@ -531,7 +536,6 @@ function render(){
       `<div class="f-body">${f.text}</div>`;
     fList.appendChild(box);
   });
-  document.getElementById("cheer-line").textContent = pick(rng, CHEERS);
   const color = pick(rng, COLORS);
   document.getElementById("lucky-color").textContent = color.name;
   document.getElementById("color-swatch").style.background = color.hex;
