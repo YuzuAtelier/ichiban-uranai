@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>いちばん占い</title>
+<meta name="theme-color" content="#FFB347">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="いちばん占い">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>👑</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23FFB347'/><text x='50' y='72' font-size='60' text-anchor='middle'>👑</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#FFD93D;
+  --orange:#FFB347;
+  --coral:#FF8A80;
+  --sky:#5BC8F5;
+  --ink:#4A3B2A;
+  --ink-soft:#8A7A66;
+  --card:#FFFFFF;
+  --bg-top:#FFE9A8;
+  --bg-bottom:#FFD1DC;
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Meiryo",sans-serif;
+  font-weight:500;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--bg-top) 0%,#FFF6E0 45%,var(--bg-bottom) 100%);
+  background-attachment:fixed;
+  min-height:100%;
+  line-height:1.6;
+}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px 48px}
+
+/* ===== ヘッダー ===== */
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.app-title{font-weight:900;font-size:1.15rem;letter-spacing:.05em;display:flex;align-items:center;gap:6px}
+.app-title .crown{font-size:1.3rem}
+#btn-settings{
+  border:none;background:rgba(255,255,255,.7);color:var(--ink-soft);
+  border-radius:999px;padding:7px 14px;font-family:inherit;font-weight:700;font-size:.78rem;
+  cursor:pointer;box-shadow:0 2px 6px rgba(120,80,0,.12);
+}
+#btn-settings:active{transform:scale(.96)}
+.date-line{text-align:center;font-weight:700;color:var(--ink-soft);font-size:.92rem;margin-bottom:10px}
+
+/* ===== 1位カード ===== */
+.first-card{
+  position:relative;background:var(--card);border-radius:var(--radius);
+  padding:30px 22px 24px;text-align:center;overflow:hidden;
+  box-shadow:0 10px 30px rgba(255,140,60,.25);
+  border:3px solid var(--sun);
+  margin-bottom:18px;
+}
+.rays{
+  position:absolute;left:50%;top:88px;width:560px;height:560px;
+  transform:translate(-50%,-50%);
+  background:repeating-conic-gradient(from 0deg,rgba(255,217,61,.28) 0deg 12deg,rgba(255,217,61,0) 12deg 24deg);
+  border-radius:50%;
+  animation:spin 28s linear infinite;
+  pointer-events:none;
+}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.rank-badge{
+  position:relative;display:inline-flex;flex-direction:column;align-items:center;
+  margin-bottom:6px;
+}
+.rank-badge .crown-big{font-size:2rem;line-height:1;animation:bounce 1.6s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.rank-no{
+  font-size:3rem;font-weight:900;line-height:1.1;
+  background:linear-gradient(180deg,#FF9A3D,#FF5A6E);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:none;position:relative;
+}
+.rank-no small{font-size:1.3rem;font-weight:900}
+.my-sign{position:relative;font-size:1.5rem;font-weight:900;margin:2px 0 4px}
+.my-sign .sym{font-size:1.7rem;margin-right:4px}
+.cheer{position:relative;font-size:.85rem;font-weight:700;color:#FF7A30;letter-spacing:.08em;margin-bottom:14px}
+.msg{
+  position:relative;font-size:1.02rem;font-weight:700;
+  background:#FFF6DE;border-radius:16px;padding:14px 16px;margin-bottom:16px;
+  text-align:left;
+}
+.lucky-grid{position:relative;display:grid;grid-template-columns:1fr;gap:9px;text-align:left}
+.lucky{
+  display:flex;align-items:center;gap:12px;
+  background:#FFF;border:2px solid #FFE3B8;border-radius:14px;padding:10px 13px;
+}
+.lucky .icon{font-size:1.4rem;width:1.7em;text-align:center}
+.lucky .label{font-size:.72rem;font-weight:700;color:var(--ink-soft);display:block;line-height:1.3}
+.lucky .value{font-size:1rem;font-weight:900;display:flex;align-items:center;gap:8px;line-height:1.35}
+.swatch{width:1em;height:1em;border-radius:50%;border:2px solid rgba(0,0,0,.12);flex:none}
+
+/* ===== 順位リスト ===== */
+.rank-list{background:var(--card);border-radius:var(--radius);padding:16px 18px;box-shadow:0 6px 18px rgba(150,110,40,.12)}
+.rank-list h2{font-size:.95rem;font-weight:900;color:var(--ink-soft);margin-bottom:8px;letter-spacing:.05em}
+.rank-row{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px dashed #F0E2C8;font-weight:700}
+.rank-row:last-child{border-bottom:none}
+.rank-row .no{
+  width:2em;height:2em;border-radius:50%;background:#FFF1D6;color:#C58A2D;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.85rem;flex:none;
+}
+.rank-row .nm{font-size:.98rem}
+.rank-row .sym2{margin-right:2px}
+footer{text-align:center;margin-top:22px;font-size:.72rem;color:var(--ink-soft)}
+
+/* ===== 星座選択画面 ===== */
+#screen-select{padding-top:10px}
+.select-title{text-align:center;font-weight:900;font-size:1.25rem;margin-bottom:4px}
+.select-sub{text-align:center;font-size:.85rem;color:var(--ink-soft);margin-bottom:18px;font-weight:700}
+.sign-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.sign-btn{
+  border:none;background:var(--card);border-radius:18px;padding:14px 8px;
+  font-family:inherit;color:var(--ink);cursor:pointer;
+  box-shadow:0 4px 12px rgba(150,110,40,.13);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  transition:transform .1s;
+}
+.sign-btn:active{transform:scale(.95)}
+.sign-btn .s-sym{font-size:1.8rem}
+.sign-btn .s-name{font-weight:900;font-size:1rem}
+.sign-btn .s-date{font-size:.7rem;color:var(--ink-soft);font-weight:700}
+
+/* ===== 紙吹雪 ===== */
+.confetti{position:fixed;top:-14px;border-radius:3px;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes fall{
+  to{transform:translateY(105vh) rotate(720deg);opacity:.85}
+}
+@media (prefers-reduced-motion:reduce){
+  .rays,.crown-big,.confetti{animation:none !important}
+  .confetti{display:none}
+}
+.hidden{display:none}
+
+/* ===== ジャンル別運勢 ===== */
+.fortune-list{position:relative;display:flex;flex-direction:column;gap:10px;margin-bottom:14px;text-align:left}
+.fortune{
+  background:#FFF6DE;border-radius:14px;padding:11px 14px;
+  border-left:5px solid var(--orange);
+}
+.fortune .f-head{
+  display:flex;align-items:center;gap:6px;
+  font-weight:900;font-size:.86rem;color:#E07B1F;margin-bottom:4px;
+}
+.fortune .f-head .f-ico{font-size:1.05rem}
+.fortune .f-body{font-weight:700;font-size:.96rem;line-height:1.55}
+.fortune.f-total{border-left-color:#FF8A3D;background:#FFF1D8}
+.fortune.f-money{border-left-color:#E6B800}
+.fortune.f-love{border-left-color:#FF6F91}
+.fortune.f-work{border-left-color:#4FA8E0}
+.cheer-line{
+  position:relative;text-align:center;font-weight:900;font-size:1rem;color:#FF7A30;
+  background:#FFFBEF;border-radius:14px;padding:12px 14px;margin-bottom:16px;
+}
+
+/* ===== 発表演出 ===== */
+.teaser{
+  background:var(--card);border:3px dashed var(--orange);border-radius:var(--radius);
+  text-align:center;font-weight:900;font-size:1.15rem;color:#E07B1F;
+  padding:26px 16px;margin-bottom:18px;
+  animation:teaserPulse 1s ease-in-out infinite;
+}
+@keyframes teaserPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.rank-row.pre{opacity:0}
+.rank-row.in{animation:rowIn .32s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes rowIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:translateX(0)}}
+.first-card.pre{display:none}
+.first-card.pop{animation:cardPop .6s cubic-bezier(.18,1.5,.35,1) forwards}
+@keyframes cardPop{
+  0%{opacity:0;transform:scale(.4) rotate(-4deg)}
+  65%{opacity:1;transform:scale(1.07) rotate(1.5deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .teaser,.rank-row.in,.first-card.pop{animation:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 星座選択画面 -->
+  <div id="screen-select" class="hidden">
+    <p class="select-title">あなたの星座をえらんでね</p>
+    <p class="select-sub">えらんだ星座が、毎日かならず1位になります👑</p>
+    <div class="sign-grid" id="sign-grid"></div>
+  </div>
+
+  <!-- 占い結果画面 -->
+  <div id="screen-result" class="hidden">
+    <header>
+      <div class="app-title"><span class="crown">👑</span>いちばん占い</div>
+      <button id="btn-settings">星座を変更</button>
+    </header>
+    <p class="date-line" id="date-line"></p>
+
+    <div id="teaser" class="teaser hidden">👑 はたして 第1位は…?</div>
+
+    <section class="first-card" id="first-card">
+      <div class="rays"></div>
+      <div class="rank-badge">
+        <span class="crown-big">👑</span>
+        <span class="rank-no">第1<small>位</small></span>
+      </div>
+      <p class="my-sign"><span class="sym" id="my-sym"></span><span id="my-name"></span></p>
+      <p class="cheer">✨ きょうもあなたが、いちばん ✨</p>
+      <div class="fortune-list" id="fortune-list"></div>
+      <p class="cheer-line" id="cheer-line"></p>
+      <div class="lucky-grid">
+        <div class="lucky"><span class="icon">🎨</span>
+          <div><span class="label">ラッキーカラー</span>
+          <span class="value"><span class="swatch" id="color-swatch"></span><span id="lucky-color"></span></span></div>
+        </div>
+        <div class="lucky"><span class="icon">🎁</span>
+          <div><span class="label">ラッキーアイテム</span>
+          <span class="value" id="lucky-item"></span></div>
+        </div>
+        <div class="lucky"><span class="icon">🤝</span>
+          <div><span class="label">ラッキーパーソン</span>
+          <span class="value" id="lucky-person"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rank-list">
+      <h2>きょうの星座ランキング</h2>
+      <div id="rank-rows"></div>
+    </section>
+
+    <footer>毎日0時に占い結果が更新されます</footer>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ================= データ ================= */
+const SIGNS = [
+  {name:"おひつじ座", sym:"♈", date:"3/21 - 4/19"},
+  {name:"おうし座",   sym:"♉", date:"4/20 - 5/20"},
+  {name:"ふたご座",   sym:"♊", date:"5/21 - 6/21"},
+  {name:"かに座",     sym:"♋", date:"6/22 - 7/22"},
+  {name:"しし座",     sym:"♌", date:"7/23 - 8/22"},
+  {name:"おとめ座",   sym:"♍", date:"8/23 - 9/22"},
+  {name:"てんびん座", sym:"♎", date:"9/23 - 10/23"},
+  {name:"さそり座",   sym:"♏", date:"10/24 - 11/22"},
+  {name:"いて座",     sym:"♐", date:"11/23 - 12/21"},
+  {name:"やぎ座",     sym:"♑", date:"12/22 - 1/19"},
+  {name:"みずがめ座", sym:"♒", date:"1/20 - 2/18"},
+  {name:"うお座",     sym:"♓", date:"2/19 - 3/20"}
+];
+
+const MESSAGES = [
+"今日のあなたは何をやってもうまくいく日。思い切った一歩が幸運を呼びます。",
+"ふとした笑顔が周りを明るくする日。あなたの存在そのものがラッキーアイテムです。",
+"迷ったら直感を信じてOK。今日のあなたの勘は冴えわたっています。",
+"小さな親切が大きな幸運になって返ってくる日。気持ちに余裕を持って過ごして。",
+"新しいことを始めるのに最高の日。今日のスタートは必ず実を結びます。",
+"うれしい知らせが舞い込む予感。スマホの通知を楽しみにしていて。",
+"あなたのアイデアが光る日。思いついたことはメモしておくと宝物になります。",
+"今日は人とのご縁が幸運のカギ。あいさつひとつで運気がぐんと上がります。",
+"努力がきちんと評価される日。これまでの積み重ねに自信を持って。",
+"心も体も軽やかに動ける日。やりたかったことに手をつけるなら今日です。",
+"今日のあなたには追い風が吹いています。少し大きめの目標もクリアできそう。",
+"ひらめきの神様が味方する日。難しい問題ほどスルッと解けてしまいます。",
+"あなたの言葉が誰かの元気の源になる日。思ったことは素直に伝えてみて。",
+"運命のいたずらが良い方向に働く日。予定変更もチャンスに変わります。",
+"今日は「ありがとう」を言うたびに運気アップ。感謝の気持ちが幸運の磁石に。",
+"好奇心が幸せを連れてくる日。気になったお店や本をチェックしてみて。",
+"今日のあなたは太陽みたいな存在。一緒にいる人まで明るくしてしまいます。",
+"うっかりミスも笑いに変わるラッキーデー。肩の力を抜いて楽しんで。",
+"探していた答えがふと見つかる日。散歩や移動時間がひらめきのチャンス。",
+"今日は自分をほめてあげる日。小さな「できた」を大切にすると運が育ちます。",
+"周りからの信頼がぐんと高まる日。頼まれごとは幸運の入り口です。",
+"懐かしい人とのつながりが幸運を運ぶ日。ふと思い出した人に連絡してみては。",
+"今日のあなたの集中力はプロ級。大事な作業は午前中に片づけると◎。",
+"美味しいものが運気を底上げする日。お昼ごはんはちょっと贅沢してOK。",
+"あなたの優しさが巡り巡って返ってくる日。譲る気持ちが福を呼びます。",
+"今日は挑戦した分だけ運が貯まる日。失敗も全部プラスに変わります。",
+"思いがけない場所にチャンスが隠れている日。いつもと違う道を選んでみて。",
+"あなたのペースで進めば大丈夫な日。焦らないことが最大の開運アクション。",
+"今日は笑った回数だけ幸運が増えます。面白いことを探すアンテナを高く。",
+"片づけや整理が運気を呼び込む日。机の上をきれいにすると良い流れが来ます。",
+"あなたの直感が宝の地図になる日。「なんとなく良さそう」を信じて吉。",
+"今日は出会い運が絶好調。初対面の人との会話に幸運のヒントがあります。",
+"がんばるあなたを誰かがちゃんと見ています。今日その答え合わせがあるかも。",
+"深呼吸ひとつで運気が整う日。空を見上げる時間をつくってみて。",
+"今日のあなたは交渉ごとに強い日。お願いごとは思い切って伝えてOK。",
+"小さなラッキーが連鎖する日。ひとつ良いことがあったら流れに乗って。",
+"あなたの「好き」を大切にすると運が開ける日。趣味の時間が充電になります。",
+"今日は学びの吸収力が抜群。新しい知識がすぐにあなたの武器になります。",
+"音楽が運気のスイッチになる日。お気に入りの一曲からスタートして。",
+"今日は何気ないひと言が大ヒットする日。あなたのユーモアが場を救います。",
+"遠回りに見える道が実は近道の日。寄り道や脱線も楽しんでみて。",
+"あなたの丁寧さが評価される日。いつも通りのきちんとが光ります。",
+"今日は運命の歯車がカチッとはまる日。物事がトントン拍子に進みます。",
+"体を動かすと運も動く日。ひと駅歩くだけで良い出会いがあるかも。",
+"あなたの夢に一歩近づく日。未来の自分にちょっと自慢できる一日になります。",
+"今日は「まあいっか」が魔法の言葉。おおらかな心に幸運が集まります。",
+"贈り物運がある日。あげるのももらうのも、心が温かくなる予感。",
+"あなたの観察力が冴える日。いつもは見過ごす小さな幸せに気づけます。",
+"今日は再スタートに最適な日。やり直したかったことに、もう一度トライ。",
+"一日の終わりに「いい日だった」と言える日。夜のリラックスタイムも充実します。"
+];
+
+const MONEY = [
+"財布の中を整えると金運が舞い込む日。レシートを片づけてスッキリさせて。",
+"思わぬ臨時収入の予感。小さなポイントやおつりも大切にすると吉。",
+"今日は「本当に欲しいもの」が見える日。衝動買いを抑えれば運気アップ。",
+"お金の巡りが良くなる日。誰かにごちそうすると巡り巡って返ってきます。",
+"節約の工夫がうまくいく日。続けてきた小さな積み立てが実を結びます。",
+"金運の星があなたを照らす日。気になっていた支払いも気持ちよく片づきます。",
+"ちょっとした得をする予感。クーポンやセール情報をチェックしてみて。",
+"お金より大切なものに気づける日。心の豊かさが本当の財産になります。",
+"投資した時間やお金が芽を出す日。これまでの自分にありがとうを。",
+"財布をきれいにすると金運が喜ぶ日。お札の向きを揃えてみて。",
+"今日は堅実さが吉と出る日。コツコツ貯める習慣が未来を明るくします。",
+"うれしいおまけがついてくる日。買い物のついでに良いことがありそう。",
+"金運上昇のサイン。長く使える良いものに出会えるかもしれません。",
+"お金の不安が軽くなる日。家計を見直すと、思ったより余裕があると気づけます。",
+"人へのちょっとした出費が幸運の種に。ケチらず気持ちよく使うと吉。",
+"今日はお得情報に敏感になれる日。アンテナを張っておくと得をします。",
+"貯金箱に小銭を入れると運気が貯まる日。塵も積もれば山となります。",
+"金運と健康運がリンクする日。元気でいることが一番の節約になります。",
+"欲しかったものが値下がりする予感。タイミングを待つと吉と出ます。",
+"今日の買い物は満足度が高い日。選んだものがずっとお気に入りになります。",
+"お金の流れがスムーズになる日。支払いも受け取りも気持ちよく進みます。",
+"思い出にお金を使うと運気が上がる日。経験はなくならない財産です。",
+"金運の追い風が吹く日。ずっと迷っていたものは、今が買い時かも。",
+"小さな贅沢が許される日。自分へのごほうびが明日への活力になります。",
+"今日はやりくり上手になれる日。工夫した分だけ心も豊かになります。",
+"臨時の出費も笑顔で乗り切れる日。あなたの金運には底力があります。",
+"お金にまつわる良い相談ができる日。詳しい人の話が宝になります。",
+"財布に「ありがとう」と言うと金運が応えてくれる日。物を大切に。",
+"今日は将来への一歩を踏み出すのに良い日。小さな積立を始めてみて。",
+"巡りめぐって得をする日。人に親切にした分が、ちゃんと返ってきます。"
+];
+
+const LOVE = [
+"今日のあなたは魅力全開。自然な笑顔が周りの人を惹きつけます。",
+"うれしい連絡が届く予感。気になる人とのご縁が深まりそうな日。",
+"素直な気持ちが幸運を呼ぶ日。「ありがとう」を伝えると関係が温まります。",
+"今日は聞き上手になれる日。相手の話に耳を傾けると好感度が急上昇。",
+"ふとした優しさが恋を動かす日。さりげない気づかいが心に響きます。",
+"あなたの個性が輝く日。飾らないありのままが、いちばん魅力的です。",
+"懐かしい人との再会の予感。思い出話が新しいご縁につながるかも。",
+"今日は笑顔が最強の武器。あなたの明るさに人が集まってきます。",
+"気持ちがすれ違っても大丈夫な日。素直に話せば、きっと分かり合えます。",
+"恋愛運が上向く日。ちょっと勇気を出した一言が、距離を縮めます。",
+"今日は周りから頼られる日。優しさを向けた分だけ、愛情が返ってきます。",
+"心が通じ合う予感のある日。一緒にいる人との時間を大切にして。",
+"あなたの魅力に気づく人が現れる日。いつも通りのあなたで大丈夫。",
+"恋の追い風が吹く日。新しい出会いの場に顔を出すと良いことが。",
+"今日は感謝の気持ちが伝わりやすい日。大切な人に想いを言葉にして。",
+"ときめく出来事が待っている日。心を開いておくと幸運をキャッチできます。",
+"今日のあなたは聞き役で大成功。相手の心にそっと寄り添えます。",
+"小さな約束を守ると信頼が深まる日。誠実さがあなたの魅力です。",
+"恋愛も友情も温かくなる日。まわりの人への思いやりが幸運を呼びます。",
+"あなたの優しい言葉が誰かを救う日。その人がきっと味方になります。",
+"今日は素敵な偶然が起こりそう。期待しすぎず、流れに身をまかせて。",
+"気になる人との距離が縮まる日。自然体のあなたが好印象を与えます。",
+"今日は周りに愛される一日。ありのままのあなたで十分すぎるほど魅力的。",
+"心がほっとする出会いがある日。無理せず自分らしくいることが大切。",
+"恋愛運絶好調の日。あなたの笑顔が、誰かの一日を明るくします。",
+"大切な人との絆が深まる日。一緒に笑える時間が幸せを運びます。",
+"今日は思いやりが報われる日。あなたの優しさはちゃんと届いています。",
+"新しい関係が芽生える予感。第一印象であなたの良さが伝わります。",
+"今日は素直になるのが吉。飾らない言葉が、相手の心に届きます。",
+"あなたの温かさが恋を育てる日。焦らずゆっくり、で大丈夫です。"
+];
+
+const WORK = [
+"今日は集中力が冴えわたる日。難しい作業も午前中にスッと片づきます。",
+"あなたのアイデアが評価される日。思いついたことは積極的に提案して。",
+"チームワークが力になる日。仲間と協力すると大きな成果が出ます。",
+"今日は段取り上手になれる日。優先順位をつけると仕事がはかどります。",
+"努力が認められる予感。これまでの積み重ねに、ちゃんと光が当たります。",
+"新しいことに挑戦するのに良い日。一歩踏み出せば、道が開けます。",
+"今日は頼られることが多い日。期待に応えるあなたの姿が輝きます。",
+"仕事運が上昇する日。丁寧な対応が信頼につながり、次に活きます。",
+"ひらめきが冴える日。煮詰まったら少し休むと、良い答えが浮かびます。",
+"今日は周りとの連携がスムーズ。報告・相談がうまく回る一日です。",
+"成果が形になる日。コツコツ続けてきたことが、実を結びはじめます。",
+"今日は学びの吸収力が抜群。新しいスキルがすぐに武器になります。",
+"あなたの提案が通りやすい日。自信を持って意見を伝えてみて。",
+"仕事のリズムが整う日。ひとつずつ片づければ、夕方には達成感が。",
+"今日は調整役として活躍できる日。あなたの気配りが場を救います。",
+"新しい出会いが仕事に活きる日。人とのつながりがチャンスを運びます。",
+"今日は粘り強さが実を結ぶ日。あきらめなければ、必ず道は見つかります。",
+"効率よく動ける日。無駄を省く工夫が、あなたの時間を生み出します。",
+"今日は信頼を積み重ねる日。小さな約束を守ることが評価につながります。",
+"あなたの強みが発揮される日。得意なことで周りに貢献できます。",
+"仕事に追い風が吹く日。迷っていた案件も、今日なら前に進められます。",
+"今日は冷静な判断ができる日。落ち着いて考えれば、最善の選択ができます。",
+"努力家のあなたにご褒美がある日。頑張りがちゃんと報われます。",
+"今日はチャンスをつかむ日。準備してきたことを思いきり発揮して。",
+"仕事も人間関係も好調な日。笑顔の対応が、すべてをうまく回します。",
+"今日は応援してくれる人が現れる日。一人で抱えず、頼ってみて。",
+"集中と休憩のバランスが取れる日。メリハリがあなたの実力を引き出します。",
+"今日は丁寧さが光る日。ひと手間かけた仕事が、高く評価されます。",
+"前向きな姿勢が幸運を呼ぶ日。あなたのやる気が周りにも伝わります。",
+"今日は一歩リードできる日。早めの行動が、あとで大きな差になります。"
+];
+
+const CHEERS = [
+"🌟 今日のあなたは、まちがいなく主役です!",
+"🌟 大丈夫、あなたなら今日もうまくいきます。",
+"🌟 あなたの笑顔が、今日いちばんの開運アイテム。",
+"🌟 自信を持って。星はぜんぶあなたの味方です。",
+"🌟 今日も、あなたらしくいきましょう!",
+"🌟 素敵な一日になること、星が保証します。",
+"🌟 がんばるあなたに、幸運の追い風が吹いています。",
+"🌟 今日のあなたは、いつもより3割増しで輝いています。",
+"🌟 何が起きても、最後はぜんぶ良い方向へ。",
+"🌟 あなたの一歩が、誰かの元気になります。",
+"🌟 楽しんだもの勝ちの一日。思いきりどうぞ!",
+"🌟 今日という日は、あなたのためにあります。",
+"🌟 焦らなくて大丈夫。あなたのペースが最強です。",
+"🌟 小さな幸せを、たくさん見つけられますように。",
+"🌟 今夜は「いい日だった」と言えるはず。",
+"🌟 あなたの優しさは、ちゃんと届いています。",
+"🌟 運も実力も、今日のあなたには両方あります。",
+"🌟 胸を張って。今日のランキングが証拠です!",
+"🌟 良いことの予感、的中率100%です。",
+"🌟 今日の空も、あなたに微笑んでいます。",
+"🌟 どんな自分も丸ごと、今日は好きになれそう。",
+"🌟 一位の星のもと、思う存分どうぞ!",
+"🌟 あなたの今日が、キラキラ輝きますように。",
+"🌟 ツイてる、ツイてる、今日もツイてる!",
+"🌟 世界はあなたの挑戦を待っています。",
+"🌟 深呼吸して、さあ、最高の一日へ。",
+"🌟 あなたの存在が、もう十分ラッキーです。",
+"🌟 今日はきっと、鼻歌が出ちゃう一日に。",
+"🌟 未来のあなたが「あの日は良かった」と言う日です。",
+"🌟 さあ、王冠をかぶって出発しましょう!"
+];
+
+const COLORS = [
+{name:"サンシャインイエロー", hex:"#FFD93D"},
+{name:"コーラルピンク",       hex:"#FF8A80"},
+{name:"ミントグリーン",       hex:"#6FE3B4"},
+{name:"スカイブルー",         hex:"#5BC8F5"},
+{name:"ラベンダー",           hex:"#B39DDB"},
+{name:"ピーチオレンジ",       hex:"#FFAB73"},
+{name:"チェリーレッド",       hex:"#FF5A6E"},
+{name:"レモンイエロー",       hex:"#FFF176"},
+{name:"ターコイズ",           hex:"#2EC4B6"},
+{name:"ベビーピンク",         hex:"#FFC1D9"},
+{name:"ロイヤルブルー",       hex:"#4169E1"},
+{name:"フレッシュグリーン",   hex:"#8BC34A"},
+{name:"パールホワイト",       hex:"#F5F2EA"},
+{name:"ゴールド",             hex:"#E6B800"},
+{name:"ラピスブルー",         hex:"#2E5FA3"},
+{name:"サクラピンク",         hex:"#F8BBD0"}
+];
+
+const ITEMS = [
+"お気に入りのマグカップ","ハンカチ","丸いお菓子","青いペン","イヤホン",
+"レシート","キーホルダー","あたたかい飲み物","文庫本","付せん",
+"靴下","腕時計","ガム","チョコレート","ボールペン",
+"メモ帳","リップクリーム","エコバッグ","おにぎり","コイン",
+"観葉植物","ストラップ","クリアファイル","のど飴","マスキングテープ",
+"折りたたみ傘","カフェのカード","写真","充電ケーブル","星のモチーフ"
+];
+
+const PERSONS = [
+"よく笑う人","メガネをかけた人","朝に会う人","最初に話しかけてくれた人","同じ干支の人",
+"帽子をかぶった人","元気にあいさつする人","年下の友だち","昔からの知り合い","青い服の人",
+"声の大きい人","ゆっくり話す人","甘いものが好きな人","スポーツが好きな人","髪を切ったばかりの人",
+"遠くに住む友だち","家族","ペットを飼っている人","音楽が好きな人","早起きの人",
+"おっとりした人","行動が早い人","食べるのが好きな人","本をよく読む人","白い服の人"
+];
+
+/* ================= ロジック ================= */
+const STORE_KEY = "ichiban_uranai_sign";
+
+// 日付シードの乱数(mulberry32)。同じ日は必ず同じ結果。
+function mulberry32(seed){
+  return function(){
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function todayKey(){
+  const d = new Date();
+  return d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate();
+}
+function pick(rng, arr){ return arr[Math.floor(rng()*arr.length)]; }
+
+function render(){
+  const signIdx = Number(localStorage.getItem(STORE_KEY));
+  if (Number.isNaN(signIdx) || localStorage.getItem(STORE_KEY) === null){
+    showSelect(); return;
+  }
+  const me = SIGNS[signIdx];
+  const dayKey = todayKey();
+  const rng = mulberry32(dayKey * 13 + signIdx * 101 + 7);
+
+  // 日付表示
+  const d = new Date();
+  const youbi = ["日","月","火","水","木","金","土"][d.getDay()];
+  document.getElementById("date-line").textContent =
+    `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日(${youbi})の運勢`;
+
+  // 1位カード
+  document.getElementById("my-sym").textContent = me.sym;
+  document.getElementById("my-name").textContent = me.name;
+  const fList = document.getElementById("fortune-list");
+  fList.innerHTML = "";
+  const fortunes = [
+    {cls:"f-total", ico:"🌈", label:"総合運", text:pick(rng, MESSAGES)},
+    {cls:"f-money", ico:"💰", label:"金運",   text:pick(rng, MONEY)},
+    {cls:"f-love",  ico:"💕", label:"恋愛運", text:pick(rng, LOVE)},
+    {cls:"f-work",  ico:"💼", label:"仕事運", text:pick(rng, WORK)}
+  ];
+  fortunes.forEach(f=>{
+    const box = document.createElement("div");
+    box.className = "fortune " + f.cls;
+    box.innerHTML =
+      `<div class="f-head"><span class="f-ico">${f.ico}</span>${f.label}</div>`+
+      `<div class="f-body">${f.text}</div>`;
+    fList.appendChild(box);
+  });
+  document.getElementById("cheer-line").textContent = pick(rng, CHEERS);
+  const color = pick(rng, COLORS);
+  document.getElementById("lucky-color").textContent = color.name;
+  document.getElementById("color-swatch").style.background = color.hex;
+  document.getElementById("lucky-item").textContent = pick(rng, ITEMS);
+  document.getElementById("lucky-person").textContent = pick(rng, PERSONS);
+
+  // 2〜12位:自分以外をシャッフル(同じ日は同じ並び)
+  const others = SIGNS.map((s,i)=>i).filter(i=>i!==signIdx);
+  for (let i = others.length-1; i > 0; i--){
+    const j = Math.floor(rng()*(i+1));
+    [others[i], others[j]] = [others[j], others[i]];
+  }
+  const rows = document.getElementById("rank-rows");
+  rows.innerHTML = "";
+  const rowEls = [];
+  others.forEach((idx, n)=>{
+    const s = SIGNS[idx];
+    const row = document.createElement("div");
+    row.className = "rank-row pre";
+    row.innerHTML = `<span class="no">${n+2}</span><span class="nm"><span class="sym2">${s.sym}</span>${s.name}</span>`;
+    rows.appendChild(row);
+    rowEls.push(row);
+  });
+
+  document.getElementById("screen-select").classList.add("hidden");
+  document.getElementById("screen-result").classList.remove("hidden");
+  playReveal(rowEls);
+}
+
+/* 発表演出:12位→2位の順に登場し、最後に1位がドーンと出る */
+function playReveal(rowEls){
+  const card = document.getElementById("first-card");
+  const teaser = document.getElementById("teaser");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduce){
+    rowEls.forEach(r=>r.classList.remove("pre"));
+    teaser.classList.add("hidden");
+    card.classList.remove("pre","pop");
+    return;
+  }
+
+  // 初期状態:1位カードは隠し、ティザーを表示
+  card.classList.remove("pop");
+  card.classList.add("pre");
+  teaser.classList.remove("hidden");
+
+  // 12位(リストの一番下)から順番に登場
+  const step = 300;
+  for (let i = rowEls.length - 1; i >= 0; i--){
+    const delay = (rowEls.length - 1 - i) * step;
+    setTimeout(()=>{
+      rowEls[i].classList.remove("pre");
+      rowEls[i].classList.add("in");
+    }, delay);
+  }
+
+  // 全員出そろったら、ひと呼吸おいて第1位を発表!
+  const finale = rowEls.length * step + 700;
+  setTimeout(()=>{
+    teaser.classList.add("hidden");
+    card.classList.remove("pre");
+    card.classList.add("pop");
+    confetti();
+  }, finale);
+}
+
+/* 星座選択画面 */
+function showSelect(){
+  const grid = document.getElementById("sign-grid");
+  grid.innerHTML = "";
+  SIGNS.forEach((s, i)=>{
+    const b = document.createElement("button");
+    b.className = "sign-btn";
+    b.innerHTML = `<span class="s-sym">${s.sym}</span><span class="s-name">${s.name}</span><span class="s-date">${s.date}</span>`;
+    b.addEventListener("click", ()=>{
+      localStorage.setItem(STORE_KEY, String(i));
+      render();
+    });
+    grid.appendChild(b);
+  });
+  document.getElementById("screen-result").classList.add("hidden");
+  document.getElementById("screen-select").classList.remove("hidden");
+}
+
+/* 紙吹雪(1位発表の瞬間に舞う・動きを減らす設定では非表示) */
+function confetti(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#FFD93D","#FF8A80","#6FE3B4","#5BC8F5","#B39DDB","#FFAB73"];
+  for (let i = 0; i < 40; i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    const size = 6 + Math.random()*7;
+    c.style.cssText =
+      `left:${Math.random()*100}vw;width:${size}px;height:${size*0.6}px;`+
+      `background:${colors[i%colors.length]};`+
+      `animation-duration:${2.2+Math.random()*2}s;`+
+      `animation-delay:${Math.random()*0.8}s;`;
+    document.body.appendChild(c);
+    c.addEventListener("animationend", ()=>c.remove());
+  }
+}
+
+/* 星座を変更ボタン */
+document.getElementById("btn-settings").addEventListener("click", ()=>{
+  if (confirm("星座を変更しますか?")) showSelect();
+});
+
+/* 日付が変わったら自動で更新(1分ごとにチェック) */
+let lastDay = todayKey();
+setInterval(()=>{
+  if (todayKey() !== lastDay){
+    lastDay = todayKey();
+    render();
+  }
+}, 60000);
+
+render();
+</script>
+</body>
+</html>
